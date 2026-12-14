@@ -44,8 +44,9 @@
     <nav class="topnav" aria-label="Sections">
       <a href="#features"><span class="num">01</span><span data-i18n="nav.features">Funzionalità</span></a>
       <a href="#screenshots"><span class="num">02</span><span data-i18n="nav.screenshots">Screenshot</span></a>
-      <a href="#opensource"><span class="num">03</span><span>Open source</span></a>
-      <a href="#download"><span class="num">04</span><span data-i18n="nav.download">Scarica gratis</span></a>
+      <a href="#how" class="hide-lg"><span class="num">03</span><span data-i18n="nav.how">Come funziona</span></a>
+      <a href="#news"><span class="num">04</span><span data-i18n="nav.releaseNotes">Novità</span></a>
+      <a href="#opensource"><span class="num">05</span><span>Open source</span></a>
     </nav>
     <div class="topbar-actions">
       <select id="langSelect" class="lang-select" aria-label="Language"></select>
@@ -357,11 +358,61 @@
     </div>
   </section>
 
-  <!-- ── 03 · Open source ──────────────────────────────────────── -->
-  <section id="opensource" class="section" data-ruler="03">
+  <!-- ── 03 · How it works ─────────────────────────────────────── -->
+  <section id="how" class="section" data-ruler="03">
     <div class="wrap">
       <header class="section-head">
-        <p class="kicker"><span class="num">03/</span> <span>Open source</span></p>
+        <p class="kicker"><span class="num">03/</span> <span data-i18n="nav.how">Come funziona</span></p>
+        <h2 data-i18n="how.title">Operativo in tre passaggi</h2>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="step-bar" aria-hidden="true"></span>
+          <span class="num">01</span>
+          <h3 data-i18n="how.s1.title">Scarica e installa</h3>
+          <p data-i18n="how.s1.body">Un solo eseguibile per macOS, Windows o Linux — nessuna installazione complicata, nessun account da creare.</p>
+        </li>
+        <li>
+          <span class="step-bar" aria-hidden="true"></span>
+          <span class="num">02</span>
+          <h3 data-i18n="how.s2.title">Collega il tuo provider</h3>
+          <p data-i18n="how.s2.body">Inserisci un token di accesso al tuo Azure DevOps, Jira o altro provider: Gantt AI genera subito, in automatico, l'intero Gantt dalle gerarchie e dalle date già presenti sulla piattaforma — nessuna barra da creare a mano.</p>
+        </li>
+        <li>
+          <span class="step-bar" aria-hidden="true"></span>
+          <span class="num">03</span>
+          <h3 data-i18n="how.s3.title">Visualizza e lavora</h3>
+          <p data-i18n="how.s3.body">Filtra, trascina, crea, esporta. Tutto resta sincronizzato con il tuo provider, in tempo reale.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── 04 · What's new (release notes, loaded from release-notes/) ── -->
+  <section id="news" class="section" data-ruler="04">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker"><span class="num">04/</span> <span data-i18n="nav.releaseNotes">Novità</span></p>
+        <h2 data-i18n="releaseNotes.title">Le ultime novità</h2>
+      </header>
+      <div class="news-grid">
+        <nav class="news-versions" data-i18n-aria="nav.releaseNotes" aria-label="Novità">
+          <ol id="newsVersions"></ol>
+          <button type="button" class="news-more" id="newsMore" data-i18n="releaseNotes.showOlder">Vedi le versioni precedenti</button>
+          <a class="news-all" href="https://github.com/ScientistMe/gantt-ai/releases" target="_blank" rel="noopener" data-i18n="cta.allReleases">Tutte le versioni su GitHub</a>
+        </nav>
+        <article class="news-body" id="newsBody" aria-live="polite">
+          <p class="news-status" data-i18n="releaseNotes.loading">Caricamento...</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 05 · Open source ──────────────────────────────────────── -->
+  <section id="opensource" class="section" data-ruler="05">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker"><span class="num">05/</span> <span>Open source</span></p>
         <h2 data-i18n="oss.title">Open source, davvero.</h2>
       </header>
       <div class="oss-grid">
@@ -396,10 +447,10 @@ npx neu run</pre>
     </div>
   </section>
 
-  <!-- ── 04 · Download ─────────────────────────────────────────── -->
-  <section id="download" class="section closing" data-ruler="04">
+  <!-- ── 06 · Download ─────────────────────────────────────────── -->
+  <section id="download" class="section closing" data-ruler="06">
     <div class="wrap"><div class="closing-inner">
-      <p class="kicker"><span class="num">04/</span> <span data-i18n="nav.download">Scarica gratis</span></p>
+      <p class="kicker"><span class="num">06/</span> <span data-i18n="nav.download">Scarica gratis</span></p>
       <h2 data-i18n="cta.titleOss">Gratuito e open source. Per sempre.</h2>
       <p class="lede" data-i18n="cta.body">Nessun account, nessun abbonamento, nessuna funzionalità a pagamento. Scaricalo e collegalo al tuo provider in pochi minuti.</p>
       <div class="ctas">

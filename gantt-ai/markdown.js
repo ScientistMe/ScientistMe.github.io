@@ -12,27 +12,35 @@ function stripMdH1(md) {
 function releaseNotesMarkdownToHtml(md) {
   const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const inline = s => esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>');
+    .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, '$1<em>$2</em>');
 
-  const lines = md.split('\n');
+  // Lines wrapped in the source belong to the same paragraph / bullet.
   let html = '';
-  let inList = false;
-  const closeList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  let para = [];
+  let item = null;
+  let inList = '';
+  const flushPara = () => { if (para.length) { html += `<p>${inline(para.join(' '))}</p>`; para = []; } };
+  const flushItem = () => { if (item !== null) { html += `<li>${inline(item)}</li>`; item = null; } };
+  const closeList = () => { flushItem(); if (inList) { html += `</${inList}>`; inList = ''; } };
 
-  for (const raw of lines) {
+  for (const raw of md.split('\n')) {
     const line = raw.trim();
-    if (line === '' || line === '---') { closeList(); continue; }
-    if (line.startsWith('## ')) { closeList(); html += `<h3>${inline(line.slice(3))}</h3>`; continue; }
-    if (line.startsWith('# ')) { closeList(); html += `<h2>${inline(line.slice(2))}</h2>`; continue; }
-    if (line.startsWith('- ')) {
-      if (!inList) { html += '<ul>'; inList = true; }
-      html += `<li>${inline(line.slice(2))}</li>`;
+    if (line === '' || line === '---') { flushPara(); closeList(); continue; }
+    if (line.startsWith('## ')) { flushPara(); closeList(); html += `<h3>${inline(line.slice(3))}</h3>`; continue; }
+    if (line.startsWith('# ')) { flushPara(); closeList(); html += `<h2>${inline(line.slice(2))}</h2>`; continue; }
+    const bullet = line.match(/^([-*]|\d+\.) /);
+    if (bullet) {
+      const type = bullet[1].endsWith('.') ? 'ol' : 'ul';
+      flushPara(); flushItem();
+      if (inList !== type) { closeList(); html += `<${type}>`; inList = type; }
+      item = line.slice(bullet[0].length);
       continue;
     }
-    closeList();
-    html += `<p>${inline(line)}</p>`;
+    if (item !== null) { item += ' ' + line; continue; }
+    para.push(line);
   }
-  closeList();
+  flushPara(); closeList();
   return html;
 }

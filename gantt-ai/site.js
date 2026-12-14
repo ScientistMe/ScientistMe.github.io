@@ -18,6 +18,51 @@
     applyAria();
   });
 
+  // ── what's new: release notes from release-notes/<lang>/<version>.md ─────
+  const newsList = document.getElementById('newsVersions');
+  const newsBody = document.getElementById('newsBody');
+  const newsMore = document.getElementById('newsMore');
+  const NEWS_SHOWN = 6;
+  let versions = [];
+  let current = 0;
+  let expanded = false;
+  const noteCache = {};
+  const relayout = () => dispatchEvent(new Event('resize'));
+  const renderVersionList = () => {
+    const shown = expanded ? versions : versions.slice(0, NEWS_SHOWN);
+    newsList.innerHTML = shown.map((v, i) =>
+      `<li><button type="button" class="v" data-i="${i}"${i === current ? ' aria-current="true"' : ''}>${v}${i === 0 ? `<span class="badge">${i18n.t('releaseNotes.latest')}</span>` : ''}</button></li>`).join('');
+    newsMore.hidden = versions.length <= NEWS_SHOWN;
+    newsMore.textContent = i18n.t(expanded ? 'releaseNotes.hideOlder' : 'releaseNotes.showOlder');
+  };
+  const showVersion = async (i) => {
+    current = i;
+    renderVersionList();
+    const lang = i18n.getLanguage();
+    const key = `${lang}/${versions[i]}`;
+    try {
+      if (!noteCache[key]) {
+        const r = await fetch(`release-notes/${key}.md`);
+        if (!r.ok) throw new Error(r.status);
+        noteCache[key] = releaseNotesMarkdownToHtml(stripMdH1(await r.text()));
+      }
+      if (current === i && i18n.getLanguage() === lang) newsBody.innerHTML = noteCache[key];
+    } catch (e) {
+      newsBody.innerHTML = `<p class="news-status">${i18n.t('releaseNotes.error')}</p>`;
+    }
+    relayout();
+  };
+  if (newsList) {
+    newsList.addEventListener('click', (e) => {
+      const b = e.target.closest('button.v');
+      if (b) showVersion(Number(b.dataset.i));
+    });
+    newsMore.addEventListener('click', () => { expanded = !expanded; renderVersionList(); relayout(); });
+    fetch('release-notes/versions.json').then(r => r.json()).then(v => { versions = v; showVersion(0); })
+      .catch(() => { newsBody.innerHTML = `<p class="news-status">${i18n.t('releaseNotes.error')}</p>`; });
+    sel.addEventListener('change', () => { if (versions.length) showVersion(current); });
+  }
+
   // ── copy build commands ───────────────────────────────────────
   const copyBtn = document.getElementById('copyCmd');
   copyBtn?.addEventListener('click', async () => {
@@ -95,7 +140,7 @@
   }
 
   // ── scroll reveal ─────────────────────────────────────────────
-  const els = document.querySelectorAll('.section-head, .highlights li, .shot, .oss-grid, .closing-inner');
+  const els = document.querySelectorAll('.section-head, .highlights li, .steps, .news-grid, .shot, .oss-grid, .closing-inner');
   els.forEach(el => el.classList.add('reveal'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
