@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gantt AI — Project Management e Gantt Chart per Agile</title>
+<meta name="description" content="Gantt AI trasforma il backlog Agile in un Gantt chart live per la gestione progetti: Azure DevOps, Jira, Trello, GitLab e altri provider, sempre sincronizzato.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://scientistme.github.io/gantt-ai/">
+<link rel="icon" href="assets/appIcon.png">
+<link rel="preload" href="fonts/geist-gyByhwUxId8gMEwcGFWNOITd.woff2" as="font" type="font/woff2" crossorigin>
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scientistme.github.io/gantt-ai/">
+<meta property="og:site_name" content="Gantt AI">
+<meta property="og:title" content="Gantt AI — Project Management e Gantt Chart per Agile">
+<meta property="og:description" content="App desktop gratuita e open source: Azure DevOps, Jira, Trello, GitLab e altri provider in un unico Gantt live, con drag & drop, export e aggiornamenti automatici.">
+<meta property="og:image" content="https://scientistme.github.io/gantt-ai/assets/screenshots/overview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://scientistme.github.io/gantt-ai/assets/screenshots/overview.png">
+
+<script>
+  // Apply the saved/system theme before first paint (no flash of the wrong theme).
+  (function () {
+    var t = localStorage.getItem('gantt-ai-site-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Gantt AI">
+      <img src="assets/appIcon.png" alt="" width="28" height="28">
+      <span>Gantt AI</span>
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#features"><span class="num">01</span><span data-i18n="nav.features">Funzionalità</span></a>
+      <a href="#screenshots"><span class="num">02</span><span data-i18n="nav.screenshots">Screenshot</span></a>
+      <a href="#opensource"><span class="num">03</span><span>Open source</span></a>
+      <a href="#download"><span class="num">04</span><span data-i18n="nav.download">Scarica gratis</span></a>
+    </nav>
+    <div class="topbar-actions">
+      <select id="langSelect" class="lang-select" aria-label="Language"></select>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-line btn-sm btn-heart hide-md" href="https://paypal.me/upper81" target="_blank" rel="noopener" data-umami-event="support-click" data-umami-event-where="topbar"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.4C.9 8.1 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.6 4.2 7.1C19.5 16.4 12 21 12 21Z"/></svg><span data-i18n="support.cta">Sostieni</span></a>
+      <a class="btn btn-line btn-sm hide-sm" href="https://github.com/ScientistMe/gantt-ai" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+      <a class="btn btn-ink btn-sm" href="#download" data-i18n="nav.download">Scarica gratis</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ── 00 · Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="num">00/</span> <span data-i18n="hero.eyebrowOss">Open source e gratuita — macOS · Windows · Linux</span></p>
+          <h1 data-i18n="hero.title">Il tuo backlog, finalmente un Gantt.</h1>
+          <p class="lede" data-i18n="hero.subtitle">Azure DevOps, Jira, Trello, GitLab e altri provider — un'unica timeline live, sempre sincronizzata con i tuoi dati reali.</p>
+          <div class="ctas">
+            <a href="#download" class="btn btn-accent" data-i18n="hero.ctaPrimary">Scarica gratis</a>
+            <a href="https://github.com/ScientistMe/gantt-ai" class="btn btn-line" target="_blank" rel="noopener" data-i18n="hero.ctaGithub">Codice su GitHub</a>
+          </div>
+          <ul class="tags" aria-label="Facts">
+            <li data-i18n="hero.tagOpenSource">Open source · MIT</li>
+            <li>macOS · Windows · Linux</li>
+            <li data-i18n="strip.providers">9 provider supportati</li>
+            <li data-i18n="strip.languages">8 lingue</li>
+          </ul>
+        </div>
+
+        <!-- Decorative mini-Gantt: echoes the app icon (three bars, dashed "today" line, diamond). -->
+        <div class="hero-mark" aria-hidden="true">
+          <div class="mark-ruler"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>W6</span></div>
+          <div class="mark-rows">
+            <i class="bar b1"></i>
+            <i class="bar b2"></i>
+            <i class="bar b3"></i>
+            <i class="bar b4"></i>
+            <i class="diamond"></i>
+          </div>
+          <i class="today"></i>
+          <svg class="spark" viewBox="0 0 40 40"><path d="M20 2c1.6 9.4 8.6 16.4 18 18-9.4 1.6-16.4 8.6-18 18-1.6-9.4-8.6-16.4-18-18 9.4-1.6 16.4-8.6 18-18Z"/></svg>
+        </div>
+      </div>
+
+      <figure class="window hero-shot">
+        <img src="assets/demo/demo-hero.gif" alt="Gantt AI — demo" width="800" height="413" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- ── 01 · Features ─────────────────────────────────────────── -->
+  <section id="features" class="section" data-ruler="01">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker"><span class="num">01/</span> <span data-i18n="nav.features">Funzionalità</span></p>
+        <h2 data-i18n="features.title">Tutto quello che serve per gestire un backlog Agile</h2>
+      </header>
+
+      <ol class="highlights">
+        <li>
+          <span class="num">01</span>
+          <h3 data-i18n="features.f1.title">Multi-provider</h3>
+          <p data-i18n="features.f1.body">Azure DevOps, Jira, Trello, GitLab, Linear, GitHub Issues, YouTrack, ClickUp, Shortcut — anche più istanze dello stesso servizio insieme.</p>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <h3 data-i18n="features.f3.title">Drag &amp; drop</h3>
+          <p data-i18n="features.f3.body">Sposta le barre per cambiare le date, trascina le righe per riassegnare il parent: ogni modifica si sincronizza subito con il tuo provider.</p>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <h3 data-i18n="features.f2.title">Rollup automatico</h3>
+          <p data-i18n="features.f2.body">Le barre di Epic e Feature si aggiornano da sole in base alle User Story sottostanti: date, effort e avanzamento sempre corretti.</p>
+        </li>
+        <li>
+          <span class="num">04</span>
+          <h3 data-i18n="features.f19.title">Dipendenze tra attività</h3>
+          <p data-i18n="features.f19.body">Collega attività con vincoli "finish-to-start" direttamente dal Gantt, con scrittura reale su Azure DevOps e Jira: frecce di collegamento sempre visibili sulle barre.</p>
+        </li>
+        <li>
+          <span class="num">05</span>
+          <h3 data-i18n="features.f17.title">Baseline e confronto piano</h3>
+          <p data-i18n="features.f17.body">Salva uno scatto del piano e confronta in ogni momento quanto si è spostato: una barra fantasma tratteggiata mostra lo scostamento senza fogli Excel paralleli.</p>
+        </li>
+        <li>
+          <span class="num">06</span>
+          <h3 data-i18n="features.f20.title">Vista Capacità</h3>
+          <p data-i18n="features.f20.body">Il carico di lavoro stimato per ogni persona del team, settimana per settimana, con soglie configurabili per individuare i sovraccarichi prima che diventino un problema.</p>
+        </li>
+      </ol>
+
+      <details class="more-features">
+        <summary>
+          <span class="when-closed" data-i18n="features.showAll">Mostra tutte le 28 funzionalità</span>
+          <span class="when-open" data-i18n="features.hideAll">Nascondi l'elenco completo</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <ol class="feature-list">
+          <li>
+            <span class="num">07</span>
+            <h3 data-i18n="features.f4.title">Export professionale</h3>
+            <p data-i18n="features.f4.body">Snapshot in PNG o JPG per una presentazione, oppure Excel completo di calendario e colori, pronto da modificare con il tuo PM.</p>
+          </li>
+          <li>
+            <span class="num">08</span>
+            <h3 data-i18n="features.f5.title">Sprint automatici</h3>
+            <p data-i18n="features.f5.body">Le fasce sprint arrivano direttamente dal calendario di ogni progetto, aggiornate senza alcuna configurazione manuale.</p>
+          </li>
+          <li>
+            <span class="num">09</span>
+            <h3 data-i18n="features.f6.title">8 lingue</h3>
+            <p data-i18n="features.f6.body">Italiano, inglese, francese, spagnolo, russo, cinese, giapponese e arabo, con supporto completo per il testo da destra a sinistra.</p>
+          </li>
+          <li>
+            <span class="num">10</span>
+            <h3 data-i18n="features.f7.title">Tour guidato</h3>
+            <p data-i18n="features.f7.body">Un tour interattivo accompagna chi apre Gantt AI per la prima volta attraverso le funzionalità principali.</p>
+          </li>
+          <li>
+            <span class="num">11</span>
+            <h3 data-i18n="features.f8.title">Aggiornamenti automatici</h3>
+            <p data-i18n="features.f8.body">Gantt AI controlla da solo se è disponibile una nuova versione e la installa in un clic, senza passare da un app store.</p>
+          </li>
+          <li>
+            <span class="num">12</span>
+            <h3 data-i18n="features.f9.title">Ricerca istantanea</h3>
+            <p data-i18n="features.f9.body">Trova subito qualsiasi Epic, Feature o User Story digitando titolo o assegnatario — la sidebar si filtra in tempo reale mentre scrivi.</p>
+          </li>
+          <li>
+            <span class="num">13</span>
+            <h3 data-i18n="features.f10.title">Filtri a cascata</h3>
+            <p data-i18n="features.f10.body">Progetto, Epic, Stato e Sprint si restringono a vicenda: ogni tendina mostra solo le opzioni realmente disponibili nel contesto scelto.</p>
+          </li>
+          <li>
+            <span class="num">14</span>
+            <h3 data-i18n="features.f11.title">25 temi, chiaro e scuro</h3>
+            <p data-i18n="features.f11.body">Da Linear a Vercel, da Notion a stili grafici come Neubrutalism e Liquid Glass — ogni tema ha la sua versione scura e chiara, scelte separatamente.</p>
+          </li>
+          <li>
+            <span class="num">15</span>
+            <h3 data-i18n="features.f12.title">Crea in due click</h3>
+            <p data-i18n="features.f12.body">Doppio click su una riga vuota della timeline, o il tasto ＋ nella sidebar: una nuova barra nasce già con le date giuste, senza uscire dal Gantt.</p>
+          </li>
+          <li>
+            <span class="num">16</span>
+            <h3 data-i18n="features.f13.title">Campi personalizzati</h3>
+            <p data-i18n="features.f13.body">Aggiungi qualsiasi campo custom del tuo provider al tooltip e alla creazione dei work item — sempre visibile dove serve.</p>
+          </li>
+          <li>
+            <span class="num">17</span>
+            <h3 data-i18n="features.f14.title">Più account per provider</h3>
+            <p data-i18n="features.f14.body">Un Jira aziendale e uno di un cliente, due organizzazioni Azure DevOps diverse: collega più istanze dello stesso servizio nella stessa timeline.</p>
+          </li>
+          <li>
+            <span class="num">18</span>
+            <h3 data-i18n="features.f15.title">Solo i dati che ti servono</h3>
+            <p data-i18n="features.f15.body">Limita cosa viene caricato con un progetto specifico o una query su misura — utile con backlog molto grandi, opzionale per tutti gli altri.</p>
+          </li>
+          <li>
+            <span class="num">19</span>
+            <h3 data-i18n="features.f16.title">Statistiche sempre aggiornate</h3>
+            <p data-i18n="features.f16.body">Ore stimate, consuntivo e percentuale di completamento in toolbar, ricalcolati in tempo reale su quello che stai guardando.</p>
+          </li>
+          <li>
+            <span class="num">20</span>
+            <h3 data-i18n="features.f18.title">Percorso critico</h3>
+            <p data-i18n="features.f18.body">La catena di attività che decide davvero la data di fine progetto, evidenziata con un click — niente più calcoli a mano su un foglio a parte.</p>
+          </li>
+          <li>
+            <span class="num">21</span>
+            <h3 data-i18n="features.f21.title">Milestone</h3>
+            <p data-i18n="features.f21.body">Eventi puntuali come un rilascio o una demo, mostrati come rombi distinti dalle barre di attività — chiari a colpo d'occhio in mezzo al resto del piano.</p>
+          </li>
+          <li>
+            <span class="num">22</span>
+            <h3 data-i18n="features.f22.title">Viste salvate</h3>
+            <p data-i18n="features.f22.body">Salva le combinazioni di filtri che usi più spesso — "i miei task aperti", uno sprint specifico — e richiamale con un click.</p>
+          </li>
+          <li>
+            <span class="num">23</span>
+            <h3 data-i18n="features.f23.title">Azioni multiple</h3>
+            <p data-i18n="features.f23.body">Seleziona più elementi insieme — anche a intervalli — e sposta le loro date in un colpo solo, con una scrittura per elemento verso il tuo provider.</p>
+          </li>
+          <li>
+            <span class="num">24</span>
+            <h3 data-i18n="features.f24.title">Annulla e ripristina</h3>
+            <p data-i18n="features.f24.body">Ogni modifica — trascinamento date, rinomina, azioni multiple, dipendenze — si può annullare e ripetere con un click, con scritture reali verso il provider a ogni passo.</p>
+          </li>
+          <li>
+            <span class="num">25</span>
+            <h3 data-i18n="features.f25.title">Colorazione configurabile</h3>
+            <p data-i18n="features.f25.body">Colora le barre per assegnatario, per tag o per un campo custom a tua scelta, non solo per provider — per vedere subito i pattern che contano per te.</p>
+          </li>
+          <li>
+            <span class="num">26</span>
+            <h3 data-i18n="features.f26.title">Ogni segno spiegato</h3>
+            <p data-i18n="features.f26.body">Barra rossa tratteggiata, triangolo di avviso, barra fantasma della baseline: ogni indicatore del Gantt si spiega da solo al passaggio del mouse, con una legenda completa nella guida in linea — ora più larga, leggibile e cercabile.</p>
+          </li>
+          <li>
+            <span class="num">27</span>
+            <h3 data-i18n="features.f27.title">Barra multifunzione a schede</h3>
+            <p data-i18n="features.f27.body">I comandi sono organizzati in schede — Home, Analisi, Condividi, App — con icone grandi e gruppi etichettati. Doppio click su una scheda comprime tutto e restituisce lo spazio al Gantt. E la palette delle barre ora può seguire il tema scelto.</p>
+          </li>
+          <li>
+            <span class="num">28</span>
+            <h3 data-i18n="features.f28.title">Riassegna e aggancia</h3>
+            <p data-i18n="features.f28.body">Cambia assegnatario direttamente dal tooltip di una barra, con ricerca in tempo reale tra le persone del backlog. Stessa cosa per sprint e stato: sposti un elemento in un'altra iterazione o lo porti a un altro stato dal tooltip, e Gantt, colori e sidebar si aggiornano subito. E aggancia la vista Capacità in una colonna laterale che resta aperta e si aggiorna da sola mentre lavori.</p>
+          </li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- ── 02 · Screenshots ──────────────────────────────────────── -->
+  <section id="screenshots" class="section" data-ruler="02">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker"><span class="num">02/</span> <span data-i18n="nav.screenshots">Screenshot</span></p>
+        <h2 data-i18n="gallery.title">Un'unica vista su tutto il tuo lavoro</h2>
+      </header>
+
+      <div class="shots-main">
+        <figure class="shot">
+          <a href="assets/screenshots/overview.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/overview.gif" alt="Vista d'insieme" loading="lazy"></div>
+            <figcaption><span class="num">01</span><span data-i18n="gallery.overview">Vista d'insieme</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/multiprovider.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/multiprovider.gif" alt="Più provider, una sola timeline — con percorso critico e dipendenze" loading="lazy"></div>
+            <figcaption><span class="num">02</span><span data-i18n="gallery.multiprovider">Più provider, una sola timeline — con percorso critico e dipendenze</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/capacity.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/capacity.gif" alt="Capacità del team settimana per settimana" loading="lazy"></div>
+            <figcaption><span class="num">03</span><span data-i18n="gallery.capacity">Capacità del team settimana per settimana</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/bulkactions.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/bulkactions.gif" alt="Azioni multiple, con annulla/ripristina reali" loading="lazy"></div>
+            <figcaption><span class="num">04</span><span data-i18n="gallery.bulkactions">Azioni multiple, con annulla/ripristina reali</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+      </div>
+      <div class="shots-more">
+        <figure class="shot">
+          <a href="assets/screenshots/sidebar.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/sidebar.gif" alt="Gerarchia Epic → Feature → User Story" loading="lazy"></div>
+            <figcaption><span class="num">05</span><span data-i18n="gallery.sidebar">Gerarchia Epic → Feature → User Story</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/gantt.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/gantt.gif" alt="Barre colorate con avanzamento in tempo reale" loading="lazy"></div>
+            <figcaption><span class="num">06</span><span data-i18n="gallery.gantt">Barre colorate con avanzamento in tempo reale</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/create.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/create.gif" alt="Crea work item senza uscire dal Gantt" loading="lazy"></div>
+            <figcaption><span class="num">07</span><span data-i18n="gallery.create">Crea work item senza uscire dal Gantt</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/settings.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/settings.gif" alt="Configura più provider in parallelo" loading="lazy"></div>
+            <figcaption><span class="num">08</span><span data-i18n="gallery.settings">Configura più provider in parallelo</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/toolbar.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/toolbar.gif" alt="Filtri per progetto, epic, stato e sprint" loading="lazy"></div>
+            <figcaption><span class="num">09</span><span data-i18n="gallery.toolbar">Filtri per progetto, epic, stato e sprint</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/stats.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/stats.gif" alt="Statistiche di avanzamento in tempo reale" loading="lazy"></div>
+            <figcaption><span class="num">10</span><span data-i18n="gallery.stats">Statistiche di avanzamento in tempo reale</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/savedviews.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/savedviews.gif" alt="Viste salvate, richiamabili con un click" loading="lazy"></div>
+            <figcaption><span class="num">11</span><span data-i18n="gallery.savedviews">Viste salvate, richiamabili con un click</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+        <figure class="shot">
+          <a href="assets/screenshots/coloring.gif" target="_blank" rel="noopener">
+            <div class="window"><img src="assets/screenshots/coloring.gif" alt="Colorazione configurabile delle barre" loading="lazy"></div>
+            <figcaption><span class="num">12</span><span data-i18n="gallery.coloring">Colorazione configurabile delle barre</span><span class="full" data-i18n="gallery.fullSize">Ingrandisci ↗</span></figcaption>
+          </a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 · Open source ──────────────────────────────────────── -->
+  <section id="opensource" class="section" data-ruler="03">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="kicker"><span class="num">03/</span> <span>Open source</span></p>
+        <h2 data-i18n="oss.title">Open source, davvero.</h2>
+      </header>
+      <div class="oss-grid">
+        <div class="oss-copy">
+          <p class="lede" data-i18n="oss.body">Tutto il codice di Gantt AI è pubblico su GitHub: puoi leggerlo, verificare cosa fa con i tuoi dati, compilarlo da te e migliorarlo.</p>
+          <ol class="oss-facts">
+            <li><span class="num">a.</span><span data-i18n="oss.f1">Licenza MIT: usalo, modificalo e ridistribuiscilo liberamente.</span></li>
+            <li><span class="num">b.</span><span data-i18n="oss.f2">I token restano sul tuo computer: l'app parla direttamente con il tuo provider, senza server in mezzo.</span></li>
+            <li><span class="num">c.</span><span data-i18n="oss.f3">Nuovi provider, traduzioni e segnalazioni sono i benvenuti.</span></li>
+          </ol>
+          <div class="ctas">
+            <a href="https://github.com/ScientistMe/gantt-ai" class="btn btn-ink" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              ScientistMe/gantt-ai
+            </a>
+            <a href="https://github.com/ScientistMe/gantt-ai/blob/main/CONTRIBUTING.md" class="btn btn-line" target="_blank" rel="noopener" data-i18n="oss.contribute">Come contribuire</a>
+          </div>
+        </div>
+        <figure class="terminal" dir="ltr">
+          <div class="terminal-bar">
+            <span class="num" data-i18n="oss.build">Compila dai sorgenti</span>
+            <button type="button" class="copy-btn" id="copyCmd" data-i18n="oss.copy">Copia</button>
+          </div>
+<pre id="buildCmd"><span class="c"># Node.js 18+</span>
+git clone https://github.com/ScientistMe/gantt-ai.git
+cd gantt-ai
+npm install
+npx neu update   <span class="c"># Neutralino binaries</span>
+npx neu run</pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 · Download ─────────────────────────────────────────── -->
+  <section id="download" class="section closing" data-ruler="04">
+    <div class="wrap"><div class="closing-inner">
+      <p class="kicker"><span class="num">04/</span> <span data-i18n="nav.download">Scarica gratis</span></p>
+      <h2 data-i18n="cta.titleOss">Gratuito e open source. Per sempre.</h2>
+      <p class="lede" data-i18n="cta.body">Nessun account, nessun abbonamento, nessuna funzionalità a pagamento. Scaricalo e collegalo al tuo provider in pochi minuti.</p>
+      <div class="ctas">
+        <a href="https://gantt-ai.fly.dev/updates/Gantt-AI-latest.zip" download="Gantt-AI.zip" class="btn btn-accent" data-i18n="hero.ctaPrimary" data-umami-event="download">Scarica gratis</a>
+        <a href="https://github.com/ScientistMe/gantt-ai/releases" class="btn btn-line" target="_blank" rel="noopener" data-i18n="cta.allReleases">Tutte le versioni su GitHub</a>
+      </div>
+      <p class="support-line"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.4C.9 8.1 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.6 0 5.7 3.6 4.2 7.1C19.5 16.4 12 21 12 21Z"/></svg><span data-i18n="support.body">Gantt AI è gratuito e lo resterà. Se ti fa risparmiare tempo, una piccola donazione aiuta a mantenerlo aggiornato.</span> <a href="https://paypal.me/upper81" target="_blank" rel="noopener" data-umami-event="support-click" data-umami-event-where="download" data-i18n="support.link">Sostieni il progetto</a></p>
+
+    </div></div>
+  </section>
+</main>
+
+<!-- Page ruler: a vertical timeline of the page (desktop only). Built by site.js. -->
+<div class="ruler" id="ruler" role="scrollbar" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="ruler.label" aria-label="Posizione nella pagina">
+  <div class="ruler-bg"></div>
+  <div class="band" id="rulerBand"></div>
+  <div class="needle" id="rulerNeedle"><b id="rulerPct">000 %</b></div>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/appIcon.png" alt="" width="22" height="22">
+      <span>Gantt AI</span>
+    </div>
+    <p data-i18n="footer.privacy">Questo sito e l'app usano un'analytics self-hosted, senza cookie e senza dati personali (solo conteggio anonimo di visite/avvii) — nessun tracciamento di terze parti.</p>
+    <p class="footer-meta"><span data-i18n="footer.license">Open source, licenza MIT</span> · © 2026 Daniele Ciattaglia · <a href="https://github.com/ScientistMe/gantt-ai" target="_blank" rel="noopener">GitHub</a> · <a href="https://paypal.me/upper81" target="_blank" rel="noopener" data-umami-event="support-click" data-umami-event-where="footer" data-i18n="support.link">Sostieni il progetto</a></p>
+  </div>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="markdown.js"></script>
+<script src="site.js"></script>
+<script defer src="https://gantt-ai-analytics.fly.dev/script.js" data-website-id="c2eb4a85-2e6d-444e-a431-9a941501cabd"></script>
+</body>
+</html>
